@@ -76,11 +76,14 @@ The table covers the first four Standard parts. Check the [Standard downloads](h
 | **[GitLab](https://gitlab.com/duggytuxy/Data-Shield-IPv4-Blocklist)** | [Raw file](https://gitlab.com/duggytuxy/Data-Shield-IPv4-Blocklist/-/raw/main/prod_data-shield_ipv4_blocklist.txt?ref_type=heads) |
 | **[Codeberg](https://codeberg.org/duggytuxy21/Data-Shield_IPv4_Blocklist)** | [Raw file](https://codeberg.org/duggytuxy21/Data-Shield_IPv4_Blocklist/raw/branch/main/prod_data-shield_ipv4_blocklist.txt) |
 | **[Bitbucket](https://bitbucket.org/duggytuxy/data-shield-ipv4-blocklist/src/main/)** | [Raw file](https://bitbucket.org/duggytuxy/data-shield-ipv4-blocklist/raw/HEAD/prod_data-shield_ipv4_blocklist.txt) |
-| **[jsDelivr CDN](https://cdn.jsdelivr.net/gh/duggytuxy/Data-Shield_IPv4_Blocklist@main/)** | [Raw file](https://cdn.jsdelivr.net/gh/duggytuxy/Data-Shield_IPv4_Blocklist@refs/heads/main/prod_data-shield_ipv4_blocklist.txt) |
 
-These public URLs distribute the complete Community Standard list. GitLab manages repository mirroring to Codeberg and Bitbucket. jsDelivr serves a cached copy from GitHub, so CDN refreshes can lag behind publication.
+For automatic firewall updates, use the GitHub Raw links above. GitLab also distributes the complete Community Standard list and mirrors it to Codeberg and Bitbucket. Use the raw text files in the firewall configuration.
 
-Use a raw file URL in your firewall's feed configuration. A repository or preview-page URL returns a web page, not the blocklist.
+### Versioned jsDelivr downloads
+
+For a fixed snapshot, open [Standard downloads on jsDelivr](https://data-shield.eu/#standard-cdn). Choose the complete file or every part from the same edition. Each URL contains the full GitHub commit ID and keeps serving that edition. To update a pinned configuration, replace all its URLs together.
+
+Verify the SHA-256 values displayed for that edition before importing it. If you have older jsDelivr URLs containing `@main` or `@refs/heads/main`, switch to GitHub Raw for automatic updates. Cached branch URLs can serve files from different editions.
 
 ## Format and updates
 
