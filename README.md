@@ -75,9 +75,8 @@ The table covers the first four Standard parts. Check the [Standard downloads](h
 | **[GitHub](https://github.com/duggytuxy/Data-Shield_IPv4_Blocklist)** | [Raw file](https://raw.githubusercontent.com/duggytuxy/Data-Shield_IPv4_Blocklist/refs/heads/main/prod_data-shield_ipv4_blocklist.txt) |
 | **[GitLab](https://gitlab.com/duggytuxy/Data-Shield-IPv4-Blocklist)** | [Raw file](https://gitlab.com/duggytuxy/Data-Shield-IPv4-Blocklist/-/raw/main/prod_data-shield_ipv4_blocklist.txt?ref_type=heads) |
 | **[Codeberg](https://codeberg.org/duggytuxy21/Data-Shield_IPv4_Blocklist)** | [Raw file](https://codeberg.org/duggytuxy21/Data-Shield_IPv4_Blocklist/raw/branch/main/prod_data-shield_ipv4_blocklist.txt) |
-| **[Bitbucket](https://bitbucket.org/duggytuxy/data-shield-ipv4-blocklist/src/main/)** | [Raw file](https://bitbucket.org/duggytuxy/data-shield-ipv4-blocklist/raw/HEAD/prod_data-shield_ipv4_blocklist.txt) |
 
-For automatic firewall updates, use the GitHub Raw links above. GitLab also distributes the complete Community Standard list and mirrors it to Codeberg and Bitbucket. Use the raw text files in the firewall configuration.
+For automatic firewall updates, use the GitHub Raw links above. GitLab also distributes the complete Community Standard list and mirrors it to Codeberg. Use the raw text files in the firewall configuration.
 
 ### Versioned jsDelivr downloads
 
