@@ -53,7 +53,11 @@ The entry count changes over time. Check your product's capacity against the act
 
 ## Split feeds
 
-For devices with per-list entry limits, import every part of one profile as a separate feed and include them all in the same inbound policy. Each part contains up to 30,000 addresses. The public publisher commits the complete Standard file and all its parts together. Concatenating its parts in suffix order reproduces the complete Standard file from that commit. Subscribers receive the complete Critical feed and its matching parts through the private portal.
+Use the complete file if it fits your device. Otherwise, import **every current part of one profile** into the same inbound policy. Each part holds up to 30,000 addresses.
+
+### Community Standard
+
+The table lists the first four public Standard parts. The publisher commits all parts and the complete Standard file together. Check [Standard downloads](https://data-shield.eu/#split-downloads) for the current set. Joining the parts in suffix order reproduces the complete Standard file from the same commit.
 
 | Part | Standard |
 | :--- | :--- |
@@ -62,11 +66,29 @@ For devices with per-list entry limits, import every part of one profile as a se
 | ac | [Raw Standard ac](https://raw.githubusercontent.com/duggytuxy/Data-Shield_IPv4_Blocklist/main/prod_ac-data-shield_ipv4_blocklist.txt) |
 | ad | [Raw Standard ad](https://raw.githubusercontent.com/duggytuxy/Data-Shield_IPv4_Blocklist/main/prod_ad-data-shield_ipv4_blocklist.txt) |
 
-If a Critical generation needs an extra part, it is included in the existing subscription at no extra charge. [Read the manifest at each refresh](https://data-shield.eu/docs/#split-updates) and load every part it lists. On a firewall configured with fixed split URLs, add the new part to the same inbound policy. If the complete file fits the device, a single full-feed URL follows future growth.
+### Critical Pro
 
-**Optional Critical split alerts.** Alerts are off by default. [Open alert settings](https://feeds.data-shield.eu/alerts) to check availability. When enrollment is open, use your checkout browser or an active device token after the 24-hour session expires. One email groups the new split suffixes for a generation and goes to the email address on your paid PayPal subscription. Routine updates do not trigger a message. You can stop alerts using the code from an email in the [unsubscribe form](https://feeds.data-shield.eu/alerts/unsubscribe). [Full setup instructions](https://data-shield.eu/docs/#split-alerts).
+**If the [current authenticated manifest](#test-the-private-manifest) lists `ae`, Critical has a fifth part.** A firewall configured only for `aa`, `ab`, `ac` and `ad` will miss the addresses in `ae`. Your subscription includes all parts at no extra charge.
 
-The table covers the first four Standard parts. Check the [Standard downloads](https://data-shield.eu/#split-downloads) for the current set before configuring your firewall.
+Use this stable **Split ae** URL for scheduled firewall updates when the manifest lists it. It requires the same device credentials as the other Critical parts.
+
+```text
+https://feeds.data-shield.eu/feeds/critical/prod_critical_ae_data-shield_ipv4_blocklist.txt
+```
+
+- **Fixed split URLs.** Add one connector per part listed in [Critical Pro downloads](https://feeds.data-shield.eu/language/en/downloads). Include each new connector in the same inbound policy and verify its imported count.
+- **Complete file.** Keep your existing full-feed URL. It already covers every part.
+- **Automated relay.** [Read the manifest at each refresh](https://data-shield.eu/docs/#split-updates) and verify all parts using the versioned URLs from that generation before switching.
+
+### Optional Critical split alerts
+
+Alerts are off by default. If you opt in, we send one email listing the new parts in a generation to the email address on your active, paid PayPal subscription. Routine updates and parts already available when you sign up do not trigger alerts.
+
+1. Open [Manage split email alerts](https://feeds.data-shield.eu/language/en/alerts). Use your checkout browser during the 24-hour session. If prompted, enter just your active device token in **Device bearer token**, without the `Bearer` prefix or Device ID.
+2. Select **Email me when a new Critical split is added**. The portal confirms **Email alerts are on for new Critical split files.**
+3. To stop alerts, choose **Turn off split alerts** on the same page or enter the code from an alert email in the [unsubscribe form](https://feeds.data-shield.eu/language/en/alerts/unsubscribe) and confirm.
+
+[Alert guide in English](https://data-shield.eu/docs/#split-alerts) · [Alert guide in French](https://data-shield.eu/fr/docs/#split-alerts)
 
 ## Stable download URLs
 
@@ -105,12 +127,13 @@ The public repository distributes Community Standard and its usage documentation
 
 ### Platform integration guides
 
-The [Data-Shield website documentation](https://data-shield.eu/docs/) provides setup instructions, copyable feed URLs and commands, capacity checks, and verification steps for seventeen platforms:
+The [Data-Shield website documentation](https://data-shield.eu/docs/) provides setup instructions, copyable feed URLs and commands, capacity checks, and verification steps for eighteen platforms.
 
 | Platform | Integration method |
 | :--- | :--- |
 | **[FortiOS / FortiGate](https://data-shield.eu/docs/fortios/)** | Native HTTPS IP address external feed. |
 | **[UniFi](https://data-shield.eu/docs/unifi/)** | Dynamic IPv4 Network List with zone-based firewall policies. |
+| **[Zyxel USG FLEX](https://data-shield.eu/docs/zyxel/)** | Check shared capacity across splits and use a private HTTPS relay for Critical Pro. |
 | **[Palo Alto / PAN-OS](https://data-shield.eu/docs/palo-alto/)** | IP External Dynamic List with certificate validation. |
 | **[OPNsense](https://data-shield.eu/docs/opnsense/)** | Regularly refreshed URL table alias. |
 | **[pfSense CE / Plus](https://data-shield.eu/docs/pfsense/)** | Native URL Table (IPs), with daily refresh and capacity checks. |
@@ -149,7 +172,7 @@ Do not post credentials, private logs or personal information in a public issue.
 2. **Approve and confirm.** Approve the subscription in PayPal and return to Data-Shield. The portal verifies the payment. If it shows **Confirming your payment**, use **Check payment status again** on the existing order. After confirmation, the browser opens the [integration guide](https://data-shield.eu/docs/#subscriber-setup).
 3. **Collect your device credential.** Reopen the portal in the same browser used for checkout and claim your token promptly. The checkout browser session lasts 24 hours from when it starts. Choose **Check payment and issue or replace device token**, then **Show device credential**. Save the **Device ID** and **Bearer token** in a password manager. Issuing a replacement invalidates the previous token issued through this browser. **Verify my feed downloads** checks that this device can fetch the feed.
 4. **Connect a device.** Create a named token for each firewall or relay under [Manage firewall and relay tokens](https://feeds.data-shield.eu/language/en/devices). Authenticate over HTTPS with the token in the `Authorization: Bearer <device-token>` header. For HTTP Basic, use the Device ID as the username and the device token as the password. For appliances that accept only a URL, use a relay on your own network that authenticates upstream and allows access only from your appliance. Keep credentials out of feed URLs, logs and public tickets.
-5. **Choose full or split and verify.** The [Critical Pro downloads page](https://feeds.data-shield.eu/language/en/downloads) lists the stable `.txt` URLs for the complete list and every current split. Use the complete file if it fits, or import every split into the same inbound policy. If you operate a manifest-aware relay, use the versioned URLs from one manifest generation and verify the byte sizes, record counts and SHA-256 before switching. Concatenating the parts in order reproduces the complete file byte for byte.
+5. **Choose full or split and verify.** The [Critical Pro downloads page](https://feeds.data-shield.eu/language/en/downloads) lists the stable `.txt` URLs for the complete list and every current split. Use the complete file if it fits, or import every split into the same inbound policy. If you operate a manifest-aware relay, use the versioned URLs from one manifest generation and verify the byte sizes, record counts and SHA-256 before switching. Concatenating the parts in order reproduces the complete file byte for byte. For fixed connectors, [enable optional split alerts](#optional-critical-split-alerts) to learn when to add a part.
 6. **Migrate and monitor.** Replace previous public Critical URLs with authenticated downloads. Configure a refresh schedule appropriate for your appliance. Monitor the last successful generation and imported count, and retain the previous validated rules if a refresh fails. Standard and its splits keep their public URLs.
 
 ### Connect a FortiGate to Critical Pro
@@ -160,7 +183,7 @@ Do not post credentials, private logs or personal information in a public issue.
    https://feeds.data-shield.eu/feeds/critical/prod_critical_data-shield_ipv4_blocklist.txt
    ```
 
-   If you need smaller lists, copy the URL of **each** current split and create one connector per split. The URL for split **aa** is shown below.
+   If you need smaller lists, copy the URL of **each** current split and create one connector per split. If the current manifest includes **Split ae**, add it as a fifth connector in the same inbound policy. The URL for split **aa** is shown below.
 
    ```text
    https://feeds.data-shield.eu/feeds/critical/prod_critical_aa_data-shield_ipv4_blocklist.txt
